@@ -3,7 +3,7 @@
  "short_name": "إمضاء",
  "lang": "ar",
  "dir": "rtl",
- "start_url": "./#/tablet",
+ "start_url": "./",
  "scope": "./",
  "display": "standalone",
  "orientation": "any",
