@@ -4,166 +4,223 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>طريقة تثبيت إمضاء على الآيباد</title>
-<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
 <style>
 @font-face{font-family:"STC Forward";src:url(fonts/stc-400.woff) format("woff");font-weight:400}
 @font-face{font-family:"STC Forward";src:url(fonts/stc-500.woff) format("woff");font-weight:500}
-:root{--pu:#4f008d;--pul:#f3edfa;--ink:#16121c;--mute:#646070;--line:#e6e1ee;--coral:#ff375e;--blue:#0a84ff}
+:root{--pu:#4f008d;--pul:#f5f0fb;--ink:#1d1726;--mute:#6b6577;--line:#e8e3ef;--bg:#f7f6f9;--hi:#ff375e;--ios:#007aff}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:#fff;color:var(--ink);font:16px/1.7 "STC Forward",-apple-system,system-ui,sans-serif}
-h1,h2,h3,p{margin:0}
-.top{background:var(--pu);color:#fff;padding:28px 18px 24px}
-.w{max-width:980px;margin:0 auto;padding:0 18px}
-.top h1{font-size:30px;font-weight:500;line-height:1.25}
-.top p{opacity:.88;margin-top:6px}
-.link{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:#fff;color:var(--pu);padding:8px 14px;border-radius:4px;font-size:15px;direction:ltr;text-decoration:none}
-.steps{padding:26px 0 40px;display:grid;gap:34px}
-.step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;align-items:center}
-.step__n{width:34px;height:34px;border-radius:4px;background:var(--pu);color:#fff;display:grid;place-items:center;font-size:16px;font-weight:500;margin-bottom:10px}
-.step h2{font-size:21px;font-weight:500;line-height:1.35}
-.step p{color:var(--mute);margin-top:6px;font-size:15.5px}
-.step b{color:var(--ink);font-weight:500}
-@media(max-width:760px){.step{grid-template-columns:1fr}}
-/* the iPad drawings */
-.ipad{background:#1c1c1e;border-radius:22px;padding:12px;box-shadow:0 10px 30px rgba(30,10,60,.16)}
-.scr{background:#f2f2f7;border-radius:12px;overflow:hidden;position:relative;aspect-ratio:1194/834}
-.sbar{height:24px;display:flex;justify-content:space-between;align-items:center;padding:0 14px;font-size:11px;color:#1c1c1e;direction:ltr;font-family:-apple-system,system-ui,sans-serif}
-.safari{display:flex;align-items:center;gap:10px;padding:6px 12px;direction:ltr}
-.url{flex:1;height:32px;border-radius:10px;background:#e3e3e8;display:flex;align-items:center;justify-content:center;font-size:13px;color:#1c1c1e;font-family:-apple-system,system-ui,sans-serif;gap:6px}
-.sic{width:30px;height:30px;display:grid;place-items:center;color:var(--blue);border-radius:8px;flex:none}
-.sic svg{width:20px;height:20px}
-.hot{outline:3px solid var(--coral);outline-offset:3px;border-radius:8px;position:relative}
-.tap{position:absolute;width:34px;height:34px;border-radius:50%;background:rgba(255,55,94,.25);border:2px solid var(--coral);pointer-events:none}
-.page{position:absolute;inset:66px 0 0;background:#fff}
-.page img{width:100%;height:100%;object-fit:cover;object-position:top}
-.dim{position:absolute;inset:0;background:rgba(0,0,0,.25)}
-.sheet{position:absolute;top:58px;right:14px;width:46%;background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);overflow:hidden;font-family:-apple-system,system-ui,"STC Forward",sans-serif}
-.sheet__h{display:flex;align-items:center;gap:10px;padding:12px;border-bottom:1px solid #e5e5ea}
-.sheet__h img{width:34px;height:34px;border-radius:8px}
-.sheet__h b{font-size:13px;font-weight:600;display:block}
-.sheet__h span{font-size:11px;color:#8e8e93;direction:ltr;display:block}
-.row{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;font-size:13px;border-bottom:1px solid #f0f0f3}
-.row svg{width:18px;height:18px;color:#1c1c1e}
-.row.hot{outline-offset:-3px;background:#fff2f5}
-.dlg{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:58%;background:#fff;border-radius:14px;box-shadow:0 12px 34px rgba(0,0,0,.25);font-family:-apple-system,system-ui,"STC Forward",sans-serif;overflow:hidden}
-.dlg__bar{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid #e5e5ea;font-size:13px}
-.dlg__bar span{color:var(--blue)}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.75 "STC Forward",-apple-system,system-ui,sans-serif}
+h1,h2,h3,p,ol{margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 32px}
+
+/* header */
+.hd{background:#fff;border-bottom:1px solid var(--line)}
+.hd .wrap{display:flex;align-items:center;gap:20px;padding-top:28px;padding-bottom:28px}
+.hd__logo{width:64px;height:64px;border-radius:14px;flex:none}
+.hd h1{font-size:24px;font-weight:500;line-height:1.35}
+.hd p{color:var(--mute);margin-top:2px}
+.hd__link{margin-inline-start:auto;flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.hd__link span{font-size:12px;color:var(--mute)}
+.hd__link a{direction:ltr;font-size:14px;color:var(--pu);text-decoration:none;border:1px solid var(--line);background:var(--pul);border-radius:4px;padding:7px 12px}
+
+/* before you start */
+.pre{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:28px 0 8px}
+.pre__i{background:#fff;border:1px solid var(--line);border-radius:4px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start}
+.pre__i svg{width:22px;height:22px;flex:none;color:var(--pu);margin-top:3px}
+.pre__i b{display:block;font-weight:500;font-size:15px}
+.pre__i span{color:var(--mute);font-size:13.5px;line-height:1.6;display:block}
+
+.sec{display:flex;align-items:center;gap:12px;margin:30px 0 16px}
+.sec h2{font-size:18px;font-weight:500}
+.sec::after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:4px;padding:20px;display:flex;flex-direction:column;gap:18px;break-inside:avoid}
+.card__t{display:flex;gap:12px;align-items:flex-start}
+.num{width:30px;height:30px;border-radius:4px;background:var(--pu);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:500;flex:none}
+.card h3{font-size:16px;font-weight:500;line-height:1.45;padding-top:2px}
+.card p{color:var(--mute);font-size:14px;line-height:1.7;margin-top:4px}
+.en{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:-apple-system,"SF Pro Text",system-ui,sans-serif;font-size:13px;color:var(--ink);background:#f1eff4;border:1px solid var(--line);border-radius:3px;padding:0 6px;line-height:1.7}
+.dev{margin-top:auto;display:flex;justify-content:center;padding:24px 16px;background:var(--bg);border-radius:4px}
+
+/* iPad portrait mockup (all sizes scale with the screen width) */
+.ipad{width:320px;max-width:100%;background:#1b1b1d;border-radius:18px;padding:9px;box-shadow:0 8px 22px rgba(29,23,38,.14)}
+.scr{container-type:inline-size;position:relative;aspect-ratio:834/1194;border-radius:10px;overflow:hidden;background:#fff;direction:ltr;font-family:-apple-system,"SF Pro Text",system-ui,sans-serif;color:#1c1c1e}
+.sb{height:5cqw;display:flex;justify-content:space-between;align-items:center;padding:0 3.5cqw;font-size:2.9cqw;font-weight:600;background:#f6f6f8}
+.sf{height:10cqw;display:flex;align-items:center;gap:2.2cqw;padding:0 2.6cqw;background:#f6f6f8;border-bottom:1px solid #dcdce0}
+.sf i{width:5.4cqw;height:5.4cqw;display:grid;place-items:center;color:var(--ios);flex:none;border-radius:1.4cqw}
+.sf i svg{width:100%;height:100%}
+.url{flex:1;height:7cqw;border-radius:1.8cqw;background:#e4e4e9;display:flex;align-items:center;justify-content:center;gap:1cqw;font-size:3.2cqw;color:#1c1c1e;white-space:nowrap;overflow:hidden}
+.url svg{width:2.4cqw;height:2.4cqw;color:#8e8e93}
+.pg{position:absolute;left:0;right:0;top:15cqw;bottom:0;background:#fff}
+.pg img,.full img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.full{position:absolute;inset:0}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.28)}
+.ring{outline:.7cqw solid var(--hi);outline-offset:.6cqw}
+.tap{position:absolute;width:7cqw;height:7cqw;border-radius:50%;background:rgba(255,55,94,.22);border:.5cqw solid var(--hi);transform:translate(-50%,-50%);pointer-events:none}
+.kb{position:absolute;left:0;right:0;bottom:0;height:34cqw;background:#d1d3d9;padding:2cqw;display:grid;grid-template-rows:repeat(4,1fr);gap:1.4cqw}
+.kb div{display:flex;gap:1cqw}
+.kb s{flex:1;background:#fff;border-radius:1cqw;text-decoration:none;box-shadow:0 .2cqw 0 #8a8d94}
+.kb .go{flex:2.2;background:var(--ios);color:#fff;font-size:3.4cqw;display:grid;place-items:center;font-weight:600}
+.pop{position:absolute;top:16cqw;right:2cqw;width:70cqw;background:#fff;border-radius:3cqw;box-shadow:0 2cqw 6cqw rgba(0,0,0,.28);overflow:hidden;font-size:3.5cqw}
+.pop__h{display:flex;align-items:center;gap:2cqw;padding:2.4cqw;border-bottom:1px solid #e5e5ea}
+.pop__h img{width:8.5cqw;height:8.5cqw;border-radius:1.6cqw}
+.pop__h b{font-weight:600;display:block;font-size:3.5cqw}
+.pop__h span{color:#8e8e93;font-size:2.8cqw;display:block}
+.pop__r{display:flex;align-items:center;justify-content:space-between;padding:2.6cqw 3.2cqw;border-bottom:1px solid #f0f0f3}
+.pop__r svg{width:4.2cqw;height:4.2cqw}
+.pop__r.on{background:#fff0f3;outline:.6cqw solid var(--hi);outline-offset:-.6cqw}
+.dlg{position:absolute;top:22cqw;left:50%;transform:translateX(-50%);width:86cqw;background:#fff;border-radius:3cqw;box-shadow:0 2cqw 6cqw rgba(0,0,0,.28);overflow:hidden;font-size:3.5cqw}
+.dlg__bar{display:flex;justify-content:space-between;align-items:center;padding:2.6cqw 3cqw;border-bottom:1px solid #e5e5ea}
+.dlg__bar span{color:var(--ios)}
 .dlg__bar b{font-weight:600}
-.dlg__bar .add{font-weight:600;padding:2px 6px}
-.dlg__b{display:flex;gap:12px;align-items:center;padding:14px}
-.dlg__b img{width:56px;height:56px;border-radius:12px}
-.dlg__name{border-bottom:1px solid #e5e5ea;padding:4px 0;font-size:14px;flex:1}
-.dlg__url{font-size:11px;color:#8e8e93;direction:ltr;margin-top:4px}
-.home{position:absolute;inset:0;background:linear-gradient(135deg,#3b2a6e,#7b3fc4 55%,#ff8aa3);padding:40px 34px;display:grid;grid-template-columns:repeat(6,1fr);gap:16px 10px;align-content:start;direction:ltr}
-.app{display:flex;flex-direction:column;align-items:center;gap:4px;color:#fff;font-size:10px;font-family:-apple-system,system-ui,"STC Forward",sans-serif}
-.app i{width:52px;height:52px;border-radius:12px;background:rgba(255,255,255,.3);display:block}
-.app img{width:52px;height:52px;border-radius:12px;display:block}
-.app.hot{outline:none}
-.app.hot img{outline:3px solid #fff;outline-offset:3px}
-.dock{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:12px;padding:10px 14px;border-radius:20px;background:rgba(255,255,255,.28)}
-.dock i{width:44px;height:44px;border-radius:10px;background:rgba(255,255,255,.45);display:block}
-.app-full{position:absolute;inset:0}
-.app-full img{width:100%;height:100%;object-fit:cover;object-position:top}
-.tip{margin-top:10px;padding:10px 12px;border-radius:4px;background:var(--pul);font-size:14px;color:var(--ink)}
-.android{border-top:1px solid var(--line);padding:26px 0 40px}
-.android h2{font-size:21px;font-weight:500;color:var(--pu)}
-.android ol{margin:10px 0 0;padding-inline-start:22px;color:var(--mute)}
-.android b{color:var(--ink);font-weight:500}
-.note{font-size:12.5px;color:var(--mute);margin-top:14px}
-@media print{.top{-webkit-print-color-adjust:exact;print-color-adjust:exact}.step{break-inside:avoid}}
+.dlg__bar .add{font-weight:600;border-radius:1cqw;padding:0 1cqw}
+.dlg__b{display:flex;gap:3cqw;align-items:center;padding:3.4cqw 3cqw}
+.dlg__b img{width:12cqw;height:12cqw;border-radius:2.6cqw}
+.dlg__n{border-bottom:1px solid #e5e5ea;padding-bottom:1cqw;font-size:3.8cqw;direction:rtl;text-align:left}
+.dlg__u{color:#8e8e93;font-size:2.9cqw;margin-top:1cqw}
+.dlg__f{padding:0 3cqw 3cqw;color:#8e8e93;font-size:2.8cqw;line-height:1.5}
+.home{position:absolute;inset:0;background:linear-gradient(160deg,#2e2163 0%,#6a35b8 55%,#e7849c 100%);padding:12cqw 7cqw 0;display:grid;grid-template-columns:repeat(5,1fr);gap:6cqw 3cqw;align-content:start}
+.home .sb{background:transparent;color:#fff;position:absolute;left:0;right:0;top:0}
+.app{display:flex;flex-direction:column;align-items:center;gap:1.2cqw;color:#fff;font-size:2.9cqw;white-space:nowrap}
+.app i{width:11.5cqw;height:11.5cqw;border-radius:2.7cqw;background:rgba(255,255,255,.28);display:block}
+.app img{width:11.5cqw;height:11.5cqw;border-radius:2.7cqw;display:block}
+.app.on img{outline:.7cqw solid #fff;outline-offset:.6cqw}
+.dock{position:absolute;left:50%;bottom:3cqw;transform:translateX(-50%);display:flex;gap:2.6cqw;padding:2.2cqw 3cqw;border-radius:4.5cqw;background:rgba(255,255,255,.3)}
+.dock i{width:9.5cqw;height:9.5cqw;border-radius:2.3cqw;background:rgba(255,255,255,.5);display:block}
+
+/* android + footer */
+.and{background:#fff;border:1px solid var(--line);border-radius:4px;padding:20px 24px;margin-top:20px}
+.and h3{font-size:16px;font-weight:500;margin-bottom:8px}
+.and ol{padding-inline-start:20px;color:var(--mute);font-size:14px}
+.and li{margin:2px 0}
+.foot{color:var(--mute);font-size:12.5px;padding:18px 0 36px}
+
+@media(max-width:900px){.pre{grid-template-columns:1fr}}
+@media(max-width:600px){.wrap{padding:0 18px}.steps,.pre{grid-template-columns:1fr}.hd .wrap{flex-wrap:wrap}.hd__link{margin-inline-start:0;align-items:flex-start}}
+@page{size:A4;margin:9mm 10mm}
+@media print{
+ body{background:#fff;font-size:13px}
+ .wrap{padding:0;max-width:none}
+ .hd .wrap{padding-top:0;padding-bottom:16px}
+ .pre{margin-top:16px}.pre__i{padding:12px 14px}
+ .steps{gap:12px}.card{padding:14px;gap:12px}
+ .ipad{width:200px;box-shadow:none}
+ .and{padding:12px 16px;margin-top:12px}.foot{padding:8px 0 0}
+ .dev{padding:12px}
+ .steps .card:nth-child(3){break-before:page}
+ .pre{grid-template-columns:repeat(3,1fr)!important}
+ .hd h1{font-size:21px}
+ .sec{margin:18px 0 12px}
+ .sec--2{break-before:page;margin-top:0}
+ .card,.ipad,.scr{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 </style>
 </head>
 <body>
-<header class="top"><div class="w">
-<h1>تثبيت «إمضاء» على الآيباد</h1>
-<p>خطوات بسيطة مرة واحدة بس، وبعدها تفتح إمضاء من الشاشة الرئيسية زي أي تطبيق، بملء الشاشة.</p>
-<a class="link" href="https://omarjimmy.github.io/imdaa-ipad/">omarjimmy.github.io/imdaa-ipad</a>
+
+<header class="hd"><div class="wrap">
+  <img class="hd__logo" src="icon-180.png" alt="">
+  <div>
+    <h1>طريقة تثبيت تطبيق «إمضاء» على الآيباد</h1>
+    <p>خطوات تتعمل مرة واحدة، وبعدها يفتح إمضاء من الشاشة الرئيسية زي أي تطبيق.</p>
+  </div>
+  <div class="hd__link"><span>رابط التطبيق</span><a href="https://omarjimmy.github.io/imdaa-ipad/">omarjimmy.github.io/imdaa-ipad</a></div>
 </div></header>
 
-<main class="w steps">
+<main class="wrap">
 
-<section class="step">
-<div><span class="step__n">1</span><h2>افتح الرابط في Safari</h2>
-<p>افتح تطبيق <b>Safari</b> على الآيباد، والصق الرابط في شريط العنوان فوق، واضغط <b>انتقال</b>.</p>
-<p class="tip">لازم Safari بالذات. من Chrome أو من داخل واتساب مش هيظهر اختيار الإضافة للشاشة الرئيسية.</p></div>
-<div class="ipad"><div class="scr">
-<div class="sbar"><span>9:41</span><span>100%</span></div>
-<div class="safari"><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></span><div class="url hot">🔒 omarjimmy.github.io/imdaa-ipad</div><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg></span></div>
-<div class="page"><img src="guide-app.jpg" alt="صفحة إمضاء مفتوحة في Safari"></div>
-</div></div>
-</section>
-
-<section class="step">
-<div><span class="step__n">2</span><h2>اضغط زر المشاركة</h2>
-<p>الزر اللي شكله <b>مربع وسهم طالع لفوق</b>، فوق على يمين شريط العنوان.</p></div>
-<div class="ipad"><div class="scr">
-<div class="sbar"><span>9:41</span><span>100%</span></div>
-<div class="safari"><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></span><div class="url">🔒 omarjimmy.github.io</div><span class="sic hot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg></span></div>
-<div class="page"><img src="guide-app.jpg" alt=""></div>
-</div></div>
-</section>
-
-<section class="step">
-<div><span class="step__n">3</span><h2>اختار «إضافة إلى الشاشة الرئيسية»</h2>
-<p>من القايمة اللي هتفتح، انزل لتحت شوية لحد ما تلاقي <b>إضافة إلى الشاشة الرئيسية</b> (Add to Home Screen) واضغط عليها.</p></div>
-<div class="ipad"><div class="scr">
-<div class="sbar"><span>9:41</span><span>100%</span></div>
-<div class="safari"><span class="sic"></span><div class="url">🔒 omarjimmy.github.io</div><span class="sic"></span></div>
-<div class="page"><img src="guide-app.jpg" alt=""></div><div class="dim"></div>
-<div class="sheet">
-<div class="sheet__h"><img src="icon-180.png" alt=""><div><b>إمضاء</b><span>omarjimmy.github.io</span></div></div>
-<div class="row"><span>نسخ</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></div>
-<div class="row"><span>إضافة إلى قائمة القراءة</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="12" r="5"/><circle cx="16" cy="12" r="5"/></svg></div>
-<div class="row"><span>إضافة إشارة مرجعية</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5a2 2 0 0 1 2-2h12v18l-7-4-7 4z"/></svg></div>
-<div class="row hot"><span>إضافة إلى الشاشة الرئيسية</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg></div>
-<div class="row"><span>طباعة</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="1.5"/><path d="M7 14h10v6H7z"/></svg></div>
+<div class="pre">
+  <div class="pre__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><div><b>استخدم متصفح Safari</b><span>الإضافة للشاشة الرئيسية بتظهر في Safari بس، مش من Chrome أو من داخل واتساب.</span></div></div>
+  <div class="pre__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M11 18.5h2"/></svg><div><b>يفضّل الوضع العمودي</b><span>التطبيق شغال أفقي وعمودي، والعمودي هو الأنسب لمراجعة المعاملات والمرفقات.</span></div></div>
+  <div class="pre__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg><div><b>التحديثات تلقائية</b><span>أي تحديث جديد بيوصل لوحده وأنت متصل بالإنترنت، من غير ما تثبّت تاني.</span></div></div>
 </div>
-</div></div>
-</section>
 
-<section class="step">
-<div><span class="step__n">4</span><h2>اضغط «إضافة»</h2>
-<p>هتظهر أيقونة إمضاء والاسم <b>إمضاء</b>. سيب الاسم زي ما هو واضغط <b>إضافة</b> فوق.</p></div>
-<div class="ipad"><div class="scr">
-<div class="sbar"><span>9:41</span><span>100%</span></div>
-<div class="page" style="top:24px"><img src="guide-app.jpg" alt=""></div><div class="dim"></div>
-<div class="dlg">
-<div class="dlg__bar"><span>إلغاء</span><b>إضافة إلى الشاشة الرئيسية</b><span class="add hot">إضافة</span></div>
-<div class="dlg__b"><img src="icon-180.png" alt=""><div style="flex:1"><div class="dlg__name">إمضاء</div><div class="dlg__url">omarjimmy.github.io</div></div></div>
+<div class="sec"><h2>خطوات التثبيت</h2></div>
+<div class="steps">
+
+<article class="card">
+  <div class="card__t"><span class="num">1</span><div><h3>افتح الرابط في Safari</h3><p>الصق الرابط في شريط العنوان فوق، واضغط <span class="en">Go</span> من الكيبورد.</p></div></div>
+  <div class="dev"><div class="ipad"><div class="scr">
+    <div class="sb"><span>9:41</span><span>100%</span></div>
+    <div class="sf"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M9 5v14"/></svg></i><div class="url ring">omarjimmy.github.io/imdaa-ipad</div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i></div>
+    <div class="pg" style="background:#f2f2f7"></div>
+    <div class="kb"><div><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s></div><div><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s></div><div><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s class="go ring">Go</s></div><div><s></s><s style="flex:5"></s><s></s></div></div>
+  </div></div></div>
+</article>
+
+<article class="card">
+  <div class="card__t"><span class="num">2</span><div><h3>اضغط زر المشاركة</h3><p>بعد ما الصفحة تفتح، اضغط زر <span class="en">Share</span> (مربع وسهم لفوق) جنب شريط العنوان.</p></div></div>
+  <div class="dev"><div class="ipad"><div class="scr">
+    <div class="sb"><span>9:41</span><span>100%</span></div>
+    <div class="sf"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M9 5v14"/></svg></i><div class="url"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>omarjimmy.github.io</div><i class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M7 10H5v11h14V10h-2"/></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i></div>
+    <div class="pg"><img src="guide-app-p.jpg" alt=""></div>
+  </div></div></div>
+</article>
+
+<article class="card">
+  <div class="card__t"><span class="num">3</span><div><h3>اختار Add to Home Screen</h3><p>من القايمة، انزل شوية واضغط <span class="en">Add to Home Screen</span>.</p></div></div>
+  <div class="dev"><div class="ipad"><div class="scr">
+    <div class="sb"><span>9:41</span><span>100%</span></div>
+    <div class="sf"><i></i><div class="url">omarjimmy.github.io</div><i></i><i></i></div>
+    <div class="pg"><img src="guide-app-p.jpg" alt=""></div><div class="dim"></div>
+    <div class="pop">
+      <div class="pop__h"><img src="icon-180.png" alt=""><div><b>إمضاء</b><span>omarjimmy.github.io</span></div></div>
+      <div class="pop__r"><span>Copy</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></div>
+      <div class="pop__r"><span>Add to Reading List</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="13" r="4"/><circle cx="17" cy="13" r="4"/></svg></div>
+      <div class="pop__r"><span>Add Bookmark</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h14v17l-7-4-7 4z"/></svg></div>
+      <div class="pop__r"><span>Add to Favorites</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></div>
+      <div class="pop__r on"><span>Add to Home Screen</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg></div>
+      <div class="pop__r"><span>Print</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="1.5"/><path d="M7 14h10v6H7z"/></svg></div>
+    </div>
+  </div></div></div>
+</article>
+
+<article class="card">
+  <div class="card__t"><span class="num">4</span><div><h3>اضغط Add</h3><p>هيظهر الاسم «إمضاء» مع الأيقونة. سيب الاسم زي ما هو واضغط <span class="en">Add</span> فوق على اليمين.</p></div></div>
+  <div class="dev"><div class="ipad"><div class="scr">
+    <div class="sb"><span>9:41</span><span>100%</span></div>
+    <div class="pg" style="top:4.2cqw"><img src="guide-app-p.jpg" alt=""></div><div class="dim"></div>
+    <div class="dlg">
+      <div class="dlg__bar"><span>Cancel</span><b>Add to Home Screen</b><span class="add ring">Add</span></div>
+      <div class="dlg__b"><img src="icon-180.png" alt=""><div style="flex:1"><div class="dlg__n">إمضاء</div><div class="dlg__u">omarjimmy.github.io</div></div></div>
+      <div class="dlg__f">An icon will be added to your Home Screen so you can quickly access this website.</div>
+    </div>
+  </div></div></div>
+</article>
+
+<article class="card">
+  <div class="card__t"><span class="num">5</span><div><h3>افتح إمضاء من الشاشة الرئيسية</h3><p>هتلاقي أيقونة إمضاء البنفسجي جنب باقي التطبيقات. اضغط عليها.</p></div></div>
+  <div class="dev"><div class="ipad"><div class="scr">
+    <div class="home">
+      <div class="sb"><span>9:41</span><span>100%</span></div>
+      <span class="app"><i></i>Photos</span><span class="app"><i></i>Mail</span><span class="app"><i></i>Calendar</span><span class="app"><i></i>Notes</span><span class="app"><i></i>Files</span>
+      <span class="app"><i></i>Settings</span><span class="app"><i></i>Teams</span><span class="app"><i></i>Outlook</span><span class="app"><i></i>Camera</span><span class="app on"><img src="icon-180.png" alt="">إمضاء</span>
+    </div>
+        <div class="dock"><i></i><i></i><i></i><i></i><i></i></div>
+  </div></div></div>
+</article>
+
+<article class="card">
+  <div class="card__t"><span class="num">6</span><div><h3>التطبيق جاهز</h3><p>إمضاء بيفتح بملء الشاشة من غير شريط Safari، وتقدر تستخدمه زي أي تطبيق.</p></div></div>
+  <div class="dev"><div class="ipad"><div class="scr"><div class="full"><img src="guide-app-p.jpg" alt="إمضاء مفتوح بملء الشاشة"></div></div></div></div>
+</article>
+
 </div>
-</div></div>
-</section>
 
-<section class="step">
-<div><span class="step__n">5</span><h2>إمضاء على الشاشة الرئيسية</h2>
-<p>هتلاقي أيقونة <b>إمضاء</b> البنفسجي على الشاشة الرئيسية جنب باقي التطبيقات. اضغط عليها عشان تفتحه.</p></div>
-<div class="ipad"><div class="scr">
-<div class="home">
-<span class="app"><i></i>الصور</span><span class="app"><i></i>البريد</span><span class="app"><i></i>التقويم</span><span class="app"><i></i>الملاحظات</span><span class="app"><i></i>Safari</span><span class="app hot"><img src="icon-180.png" alt="">إمضاء</span>
-<span class="app"><i></i>الإعدادات</span><span class="app"><i></i>الملفات</span><span class="app"><i></i>Teams</span>
+<div class="and">
+  <h3>لو التابلت أندرويد</h3>
+  <ol>
+    <li>افتح الرابط في Chrome.</li>
+    <li>اضغط القايمة <span class="en">⋮</span> فوق على اليمين.</li>
+    <li>اختار <span class="en">Add to Home screen</span> أو <span class="en">Install app</span>، وبعدين <span class="en">Add</span>.</li>
+  </ol>
 </div>
-<div class="dock"><i></i><i></i><i></i><i></i></div>
-</div></div>
-</section>
-
-<section class="step">
-<div><span class="step__n">6</span><h2>بيفتح زي التطبيق</h2>
-<p>إمضاء بيفتح بملء الشاشة من غير شريط Safari. جرّب المعاملات، والقرارات، والإحالة، والكتابة بالقلم.</p>
-<p class="tip">كل ما يتحدث البروتوتايب، افتحه وأنت متصل بالنت وهياخد النسخة الجديدة لوحده. مش محتاج تضيفه تاني.</p></div>
-<div class="ipad"><div class="scr"><div class="app-full"><img src="guide-app.jpg" alt="إمضاء مفتوح بملء الشاشة"></div></div></div>
-</section>
-
+<p class="foot">الصور توضيحية، وشكل القوائم ممكن يختلف شوية حسب إصدار iPadOS.</p>
 </main>
-
-<section class="android"><div class="w">
-<h2>لو التابلت أندرويد</h2>
-<ol>
-<li>افتح الرابط في <b>Chrome</b>.</li>
-<li>اضغط القايمة <b>⋮</b> فوق على اليمين.</li>
-<li>اختار <b>إضافة إلى الشاشة الرئيسية</b> أو <b>تثبيت التطبيق</b>، وبعدين <b>إضافة</b>.</li>
-<li>افتح إمضاء من أيقونته على الشاشة الرئيسية.</li>
-</ol>
-<p class="note">الصور في الصفحة دي توضيحية، وشكل القايمة ممكن يختلف شوية حسب إصدار الآيباد.</p>
-</div></section>
 </body>
 </html>
