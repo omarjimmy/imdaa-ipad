@@ -1311,13 +1311,12 @@ body {
     var f = deskFrame;
     if (!f || !f.isConnected) return;
     var W = 1440, w = stage.clientWidth || window.innerWidth, h = stage.clientHeight || window.innerHeight;
-    var k = Math.min(1, w / W);
-    if (k < 1) {
-      f.style.cssText = "position:absolute;top:0;left:0;width:" + W + "px;height:" + (h / k) + "px;transform:scale(" + k + ");transform-origin:0 0;";
-      stage.style.overflow = "hidden";
-    } else {
-      f.style.cssText = "";
-    }
+    /* under 1280 the web system lays itself out for tablets and phones (responsive) */
+    if (w < 1280) { f.style.cssText = ""; stage.style.overflow = ""; return; }
+    /* desktop: drawn at 90% (the browser's 100% looks like 90%), and laptops under 1440 scale from the 1440 layout */
+    var k = 0.9 * Math.min(1, w / W);
+    f.style.cssText = "position:absolute;top:0;left:0;width:" + (w / k) + "px;height:" + (h / k) + "px;transform:scale(" + k + ");transform-origin:0 0;";
+    stage.style.overflow = "hidden";
   }
   window.addEventListener("resize", function () { fitDesk(); });
   var PUSH_HTML = null;
