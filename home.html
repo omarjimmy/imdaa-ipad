@@ -1955,8 +1955,8 @@ body.dm-vpdrag #stage iframe{pointer-events:none}
   new MutationObserver(function () { setTimeout(vpApply, 0); }).observe(stage, { childList: true, attributes: true, attributeFilter: ["hidden", "class"] });
 
   showBtn(); attach(); barSync();
-  var saved = "0"; try { saved = localStorage.getItem("dmk.on") || "0"; } catch (e) {}
-  if (saved === "1") setOn(true);
+  /* always starts off: the person turns it on (Shift D or the button). Only a file built with --on opens with it on. */
+  if (window.DMK_START_ON) setOn(true);
 })();
 
 </script>
