@@ -84,7 +84,7 @@ body.dm-open .dm-panel{transform:none;visibility:visible;transition:transform .2
 .dm-b--p{background:#4f008d;border-color:#4f008d;color:#fff}
 .dm-b--p:hover{background:#3f0071;color:#fff}
 .dm-b--w{flex:1;justify-content:center}
-.dm-assets{display:grid;grid-template-columns:1fr;gap:6px}
+.dm-assets{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
 .dm-as{display:flex;align-items:center;gap:10px;padding:6px;border:1px solid #eeecf1;border-radius:2px}
 .dm-as__th{width:40px;height:40px;border-radius:2px;flex:none;display:grid;place-items:center;overflow:hidden;background-color:#fff;background-image:linear-gradient(45deg,#f3f1f6 25%,transparent 25%,transparent 75%,#f3f1f6 75%),linear-gradient(45deg,#f3f1f6 25%,transparent 25%,transparent 75%,#f3f1f6 75%);background-size:10px 10px;background-position:0 0,5px 5px}
 .dm-as__th img,.dm-as__th svg{max-width:32px;max-height:32px}
@@ -302,9 +302,6 @@ body.dm-vpdrag #stage iframe{pointer-events:none}
 .dm-vp__menu{width:360px}
 .dm-vp__rec--def{background:#4f008d;color:#fff}
 .dm-vp__i.is-on .dm-vp__rec--def{background:#4f008d}
-
-.dm-zmenu__def{font-style:normal;font-size:10px;line-height:1;padding:3px 5px;margin-inline-start:6px;border-radius:2px;background:rgba(255,255,255,.12);color:#d9cdea;vertical-align:1px}
-.dm-zmenu__i:hover .dm-zmenu__def{background:rgba(255,255,255,.2);color:#fff}
 
 </style>
 </head>
@@ -986,7 +983,30 @@ body.dm-vpdrag #stage iframe{pointer-events:none}
       d.removeAttribute("class");
       d.setAttribute("style", st.join(";"));
     });
-    return new XMLSerializer().serializeToString(k).replace(/currentColor/gi, hex6(c.color));
+    dst.forEach(function (d, i) { if (d.tagName === "use") inlineUse(src[i], d, k, dst.length === 2); });
+    return cssVars(new XMLSerializer().serializeToString(k), c).replace(/currentColor/gi, hex6(c.color));
+  }
+  /* icons drawn as <use href="#id"> point at a sprite in the page: put the real shapes in the exported file */
+  function useRef(n) { var h = n && (n.getAttribute("href") || n.getAttribute("xlink:href")) || ""; return h.charAt(0) === "#" ? n.ownerDocument.getElementById(h.slice(1)) : null; }
+  function inlineUse(use, d, root, only) {
+    var sym = useRef(use); if (!sym) return;
+    var vb = sym.getAttribute("viewBox"), box, flat = only && sym.tagName === "symbol" && (!root.getAttribute("viewBox") || root.getAttribute("viewBox") === vb);
+    if (flat) { box = root; if (vb) root.setAttribute("viewBox", vb); }
+    else {
+      box = d.ownerDocument.createElementNS("http://www.w3.org/2000/svg", sym.tagName === "symbol" ? "svg" : "g");
+      if (sym.tagName === "symbol") { if (vb) box.setAttribute("viewBox", vb); ["x", "y", "width", "height"].forEach(function (a) { if (use.getAttribute(a)) box.setAttribute(a, use.getAttribute(a)); }); }
+      else if (use.getAttribute("x") || use.getAttribute("y")) box.setAttribute("transform", "translate(" + (use.getAttribute("x") || 0) + " " + (use.getAttribute("y") || 0) + ")");
+      if (d.getAttribute("style")) box.setAttribute("style", d.getAttribute("style"));
+      d.parentNode.insertBefore(box, d);
+    }
+    ["fill", "stroke", "stroke-width", "stroke-linecap", "stroke-linejoin"].forEach(function (a) { if (sym.getAttribute(a) && !flat) box.setAttribute(a, sym.getAttribute(a)); });
+    var kids = sym.tagName === "symbol" ? sym.childNodes : [sym];
+    [].forEach.call(kids, function (n) { box.insertBefore(n.cloneNode(true), flat ? d : null); });
+    d.parentNode.removeChild(d);
+  }
+  function cssVars(t, c) {
+    for (var i = 0; i < 4 && t.indexOf("var(--") >= 0; i++) t = t.replace(/var\((--[\w-]+)(?:\s*,\s*([^()]*))?\)/g, function (m, n, fb) { return c.getPropertyValue(n).trim() || (fb || "").trim() || "currentColor"; });
+    return t;
   }
   function flutter(el, d, depth) {
     var c = cs(el), r = R(el), I0 = ind(d), I1 = ind(d + 1), rtl = c.direction === "rtl";
@@ -1113,7 +1133,8 @@ body.dm-vpdrag #stage iframe{pointer-events:none}
   var assetList = [];
   function aname(a, i) {
     var cls = function (e) { var c = e && (e.getAttribute("class") || "").split(/\s+/).filter(function (x) { return x.length > 2; })[0]; return c || ""; };
-    var base = cls(a.el) || cls(a.el.parentElement) || cls(a.el.parentElement && a.el.parentElement.parentElement) || (a.el.getAttribute("aria-label") || "") || a.kind;
+    var u = a.kind === "svg" && a.el.querySelector && a.el.querySelector("use"), sid = u && useRef(u) ? useRef(u).id.replace(/^(i|ic|icon)-/, "") : "";
+    var base = sid || cls(a.el) || cls(a.el.parentElement) || cls(a.el.parentElement && a.el.parentElement.parentElement) || (a.el.getAttribute("aria-label") || "") || a.kind;
     return (base.replace(/[^a-z0-9_-]+/gi, "-").replace(/^-+|-+$/g, "") || a.kind) + "-" + (i + 1);
   }
   function assets() {
@@ -1625,7 +1646,7 @@ body.dm-vpdrag #stage iframe{pointer-events:none}
     '<button type="button" class="dm-bar__dev" data-dev data-tip="Dev Mode · inspect and hand off to developers|Shift D"><span class="dm-bar__code">' + IC.code + '</span><span>Dev Mode</span><i class="dm-sw2"><i></i></i></button>' +
     '<div class="dm-zmenu" hidden>' +
     [["in", "Zoom in", "Ctrl +"], ["out", "Zoom out", "Ctrl −"], ["fit", "Zoom to fit", "Shift 1"], ["50", "50%", ""], ["100", "100%", "Shift 0"], ["200", "200%", ""]].map(function (m) {
-      return '<button type="button" class="dm-zmenu__i" data-z="' + m[0] + '"><span>' + m[1] + (m[0] === "fit" ? ' <em class="dm-zmenu__def">Default</em>' : "") + "</span><kbd>" + m[2] + "</kbd></button>";
+      return '<button type="button" class="dm-zmenu__i" data-z="' + m[0] + '"><span>' + m[1] + "</span><kbd>" + m[2] + "</kbd></button>";
     }).join("") + '<div class="dm-zmenu__n">Hold Space and drag to move the screen. Ctrl and scroll to zoom.</div></div>';
   document.body.appendChild(bar);
   var zmenu = bar.querySelector(".dm-zmenu");
